@@ -1,3 +1,56 @@
+# ProtoSuku — Peta Suku Indonesia Interaktif
+
+**ProtoSuku** adalah aplikasi sistem informasi geografis (SIG) berbasis web yang memetakan persebaran suku bangsa di Indonesia secara interaktif. Aplikasi ini menggabungkan visualisasi peta digital dengan informasi terstruktur mengenai bahasa daerah, adat istiadat, rumah adat, pakaian adat, kesenian, dokumentasi media (foto/video), serta referensi ilmiah untuk setiap suku, lengkap dengan panel admin untuk pengelolaan data.
+
+---
+
+## Fitur Utama
+
+### Halaman Publik (Pengunjung)
+* **Peta Interaktif Indonesia:** Menampilkan sebaran lokasi suku menggunakan **Leaflet 1.9.4** dan peta dasar **OpenStreetMap** dengan penanda koordinat (*latitude* & *longitude*).
+* **Panel Ringkasan Suku:** Menampilkan informasi singkat, provinsi, bahasa daerah, dan tautan profil lengkap saat penanda di peta diklik.
+* **Pencarian Real-Time:** Menyaring data suku pada peta dan daftar kartu berdasarkan nama suku atau provinsi.
+* **Filter Berdasarkan Pulau:** Memudahkan penelusuran suku berdasarkan wilayah geografis (*Sumatera, Jawa, Bali, Kalimantan, Sulawesi, Nusa Tenggara, Maluku, Papua*).
+* **Profil Lengkap Suku:** Menyajikan deskripsi lengkap, daftar bahasa daerah, warisan budaya berdasarkan kategori, galeri foto/video, serta sumber referensi.
+
+### Panel Admin (Pengelola)
+* **Autentikasi Aman:** Sistem login berbasis sesi Laravel menggunakan `username` dan `password` terenkripsi (*Bcrypt*), dilengkapi proteksi CSRF dan middleware `auth`.
+* **Manajemen Data Suku (CRUD):** Menambah, melihat, mengubah, dan menghapus data suku beserta koordinat lokasinya.
+* **Manajemen Data Turunan (CRUD):** Mengelola **Bahasa**, **Budaya**, **Media** (unggah foto JPG/PNG/WebP maks. 2 MB atau tautan video), dan **Referensi** pada masing-masing suku secara terintegrasi.
+
+---
+
+## Teknologi yang Digunakan
+
+* **Backend:** PHP 8.2+, Laravel 12
+* **Database:** MySQL (Eloquent ORM & Schema Migrations)
+* **Frontend:** Laravel Blade Components, Bootstrap 5.3, JavaScript (ES6)
+* **Peta & GIS:** Leaflet.js 1.9.4 & OpenStreetMap Tile Layer
+
+---
+
+## Struktur Basis Data
+
+Aplikasi menggunakan 6 tabel relasional yang dikelola melalui Laravel Migration:
+1. `users` — Menyimpan akun pengelola (`name`, `username`, `email`, `password`).
+2. `sukus` — Tabel utama berisi `nama_suku`, `pulau`, `provinsi`, `latitude`, `longitude`, dan `deskripsi`.
+3. `bahasas` — Menyimpan bahasa daerah milik masing-masing suku (`FK: suku_id`).
+4. `budayas` — Menyimpan kekayaan budaya per kategori seperti rumah adat, pakaian adat, tarian, dan kesenian (`FK: suku_id`).
+5. `media` — Menyimpan berkas foto lokal maupun tautan video dokumentasi (`FK: suku_id`).
+6. `referensis` — Menyimpan judul sumber, tahun terbit, dan tautan rujukan ilmiah (`FK: suku_id`).
+
+---
+
+## Panduan Instalasi Lokal (Untuk Anggota Tim)
+
+Ikuti langkah-langkah berikut setelah melakukan `git clone` repositori ini:
+
+1. **Masuk ke direktori proyek dan pasang dependensi PHP:**
+   ```bash
+   cd tubes-proto-suku
+   composer install
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
